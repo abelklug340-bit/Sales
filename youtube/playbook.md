@@ -3,6 +3,24 @@
 The living rulebook. **Read this before making any video. Update it after every performance review.**
 Each rule is tagged with its evidence level: `[assumption]` until data backs it, `[proven: #n]` once a video's numbers support it.
 
+## Content standards: non-negotiable (owner's requirement)
+Nothing may be posted that goes against Bible principles or could stumble a Jehovah's Witness. This overrides every engagement tactic. When in doubt, leave it out.
+
+**Never cover or show:**
+- Holidays and celebrations: birthdays, Christmas, Easter, Halloween, Valentine's Day, New Year's and national holidays, including their origins and traditions
+- Superstition, luck and the occult: lucky numbers and charms, curses, ghosts and hauntings, astrology, horoscopes, tarot, magic, witchcraft, spiritism, "spooky" framing, black-cat or number-13 omen imagery
+- Religious symbols and practices of other faiths, including cross imagery
+- Nationalism: flag salutes, anthems, patriotic ceremonies, military glory
+- Politics and elections, and war glorified as heroic
+- Sexual content, immodest imagery, romance-bait thumbnails
+- Profanity or crude humor, even mild ("damn", "hell" used as a swear)
+- Gambling, smoking, drugs or drunkenness shown positively; lottery or casino topics
+- Evolution or "millions of years" stated as settled fact; avoid deep-time framing entirely
+- Blood transfusion topics
+- Gore or graphic death. Disasters are fine when told soberly, focused on lessons and engineering, with no bodies.
+
+**Every script and image prompt gets checked against this list before production.** Swap any offending detail; if the topic itself is the problem, replace the topic.
+
 ## Current format (v2, set by the pilot)
 - 35–42 seconds, 1080x1920, about 10 Mbps export, 30fps
 - Open with an AI-animated shot and a shock-claim hook in the first 2 seconds. Never open with the question. `[assumption]`
