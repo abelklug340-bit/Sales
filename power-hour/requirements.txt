@@ -1,0 +1,4 @@
+reachy-mini[mujoco]==1.15.1
+openai
+sounddevice
+pyttsx3

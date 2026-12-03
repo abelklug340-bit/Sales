@@ -17,8 +17,19 @@ def _ant(right_deg: float, left_deg: float):
 class Robot:
     """Pitch < 0 looks up; antennas (+, -) spread outward, (0, 0) stand straight up."""
 
-    def __init__(self, host: str = "localhost"):
-        self.mini = ReachyMini(host=host, connection_mode="localhost_only" if host == "localhost" else "network")
+    def __init__(self, host: str = "localhost", wait_seconds: int = 90):
+        import time
+        mode = "localhost_only" if host == "localhost" else "network"
+        deadline = time.time() + wait_seconds
+        while True:  # the simulator can take a while to start
+            try:
+                self.mini = ReachyMini(host=host, connection_mode=mode)
+                return
+            except Exception:
+                if time.time() > deadline:
+                    raise SystemExit("Can't reach the robot or simulator. Is reachy-mini-daemon --sim running?")
+                print("  Waiting for the simulator...")
+                time.sleep(3)
 
     def close(self):
         self.mini.__exit__(None, None, None)
@@ -36,6 +47,9 @@ class Robot:
 
     def listen(self):           # head tilt while you make the touch
         self._go(0.6, roll=12, pitch=-6, antennas=(30, -5))
+
+    def hear(self):             # push-to-talk: antennas up, looking at you
+        self._go(0.3, pitch=-10, antennas=(-10, 10))
 
     def ack(self):              # quick nod: "logged"
         self._go(0.25, pitch=10, antennas=(10, -10))
