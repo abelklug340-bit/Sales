@@ -1,0 +1,17 @@
+[
+ {"id": "a1", "company": "Lone Star Senior Benefits", "city": "Dallas, TX", "lines": "Final expense, Life", "fit": 61,
+  "person": {"name": "Dana Ortiz", "title": "Founder"}, "best_way": "Call",
+  "last_touch": {"date": "2026-11-24", "what": "Emailed"}, "next_step": {"date": "2026-11-28", "what": "Follow up"}},
+ {"id": "a2", "company": "Harbor Point Insurance Group", "city": "Tampa, FL", "lines": "Life, Annuities", "fit": 57,
+  "person": {"name": "Sam Whitaker", "title": "President"}, "best_way": "LinkedIn message",
+  "last_touch": {"date": "2026-11-24", "what": "LinkedIn connection request"}, "next_step": {"date": "2026-11-28", "what": "Follow up"}},
+ {"id": "a3", "company": "Blue Ridge Final Expense", "city": "Asheville, NC", "lines": "Final expense", "fit": 52,
+  "person": {"name": "Jordan Ellis", "title": "Owner"}, "best_way": "Email",
+  "last_touch": {"date": "2026-11-25", "what": "Called, no answer"}, "next_step": {"date": "2026-11-29", "what": "Follow up"}},
+ {"id": "a4", "company": "Prairie Legacy Agency", "city": "Omaha, NE", "lines": "Life, Medicare", "fit": 48,
+  "person": {"name": "Riley Brandt", "title": "Agency Owner"}, "best_way": "Call",
+  "last_touch": {"date": "2026-11-26", "what": "Left voicemail"}, "next_step": {"date": "2026-12-03", "what": "Follow up"}},
+ {"id": "a5", "company": "Coastal Family Benefits", "city": "Savannah, GA", "lines": "Life, Final expense", "fit": 55,
+  "person": {"name": "Morgan Hale", "title": "CEO"}, "best_way": "LinkedIn message",
+  "last_touch": {"date": "2026-11-27", "what": "Messaged on LinkedIn"}, "next_step": {"date": "2026-12-05", "what": "Follow up"}}
+]
