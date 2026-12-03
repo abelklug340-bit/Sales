@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reachy Voice Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<header><div class="eyebrow">PERSONAL ROBOT PROJECT / 01</div><div class="heading"><h1>Reachy Voice Lab<span>.</span></h1><span class="tag">HARDWARE-FREE</span></div><p>Find the voice that feels alive before you buy the robot.</p></header>
+<section class="layout">
+<div class="primary card">
+  <div class="topline"><span class="status" id="status"><i></i> Ready</span><span id="duration">00:00</span></div>
+  <div class="portrait" id="portrait" data-state="idle">
+    <svg viewBox="0 0 340 250" role="img" aria-label="Animated virtual robot companion"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4f3e9"/><stop offset="1" stop-color="#b8c2c7"/></linearGradient></defs><ellipse cx="170" cy="225" rx="89" ry="13" fill="#101a29" opacity=".7"/><g class="head"><path d="M107 65 88 29M233 65 252 29" stroke="#c8d2d7" stroke-width="9" stroke-linecap="round"/><circle cx="88" cy="27" r="10" fill="#9de6d6"/><circle cx="252" cy="27" r="10" fill="#9de6d6"/><rect x="68" y="62" width="204" height="128" rx="58" fill="url(#g)"/><rect x="88" y="84" width="164" height="85" rx="40" fill="#172437"/><circle class="eye" cx="136" cy="121" r="14" fill="#bbfff0"/><circle class="eye" cx="204" cy="121" r="14" fill="#bbfff0"/><path class="mouth" d="M155 146 Q170 154 185 146" stroke="#9de6d6" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M145 187h50l14 33h-78z" fill="#aebac0"/><rect x="105" y="214" width="130" height="15" rx="7" fill="#e0e6e8"/></svg>
+    <div class="ring"></div>
+  </div>
+  <h2 id="stateLabel">Ready to talk</h2><p id="hint">Choose a provider and start a conversation.</p>
+  <div class="meters"><div><label>MICROPHONE</label><meter id="mic" min="0" max="1" value="0"></meter></div><div><label>AI VOICE</label><meter id="out" min="0" max="1" value="0"></meter></div></div>
+  <div class="buttons"><button id="start" class="primaryBtn">Start conversation</button><button id="stop" disabled>End session</button></div>
+  <div class="notice" id="notice" hidden role="alert"></div>
+  <small class="privacy">Mic only starts when you press Start. Live audio is sent to the selected provider. End session turns it off.</small>
+</div>
+<div class="card controls">
+  <div class="eyebrow">CONFIGURATION</div><h2>Choose your voice engine</h2>
+  <div class="options" role="radiogroup" aria-label="Voice provider">
+    <label><input type="radio" name="provider" value="openai" checked><span><strong>OpenAI Realtime</strong><small>Native speech-to-speech</small></span><b id="openaiSetup">—</b></label>
+    <label><input type="radio" name="provider" value="eleven"><span><strong>ElevenLabs</strong><small>Your saved agent voice</small></span><b id="elevenSetup">—</b></label>
+    <label><input type="radio" name="provider" value="mic"><span><strong>Microphone check</strong><small>No API or external audio</small></span><b>LOCAL</b></label>
+  </div>
+  <fieldset id="openaiFields"><label>Model<select id="model"><option value="gpt-realtime-2.1">GPT Realtime 2.1</option><option value="gpt-realtime-2.1-mini">GPT Realtime 2.1 Mini</option></select></label>
+  <div class="fields"><label>Voice<select id="voice"><option>marin</option><option>cedar</option><option>alloy</option><option>ash</option><option>coral</option><option>echo</option><option>sage</option><option>verse</option><option>ballad</option><option>shimmer</option></select></label><label>Turn silence<select id="silence"><option value="200">200 ms</option><option value="350" selected>350 ms</option><option value="600">600 ms</option></select></label></div>
+  <label>Personality<textarea id="prompt" rows="4">You're Abel's friendly, sharp desk companion. Be natural and concise, like a helpful colleague. Reply directly and don't over-explain. Ask at most one question at a time. Don't claim to see or control anything you cannot access.</textarea></label></fieldset>
+  <p id="elevenHint" hidden>Uses the voice and LLM you selected in your ElevenLabs agent dashboard. The starter guide explains how to set up a private agent.</p>
+  <label>Measurement mic threshold <span id="thresholdLabel">0.018</span><input id="threshold" type="range" min="0.006" max="0.080" step="0.002" value=".018"></label>
+  <p class="muted">Use headphones, stay in this tab, and adjust threshold so quiet room noise doesn't trigger speaking.</p>
+</div>
+</section>
+<section class="card metrics">
+  <div class="sectionhead"><div><div class="eyebrow">LIVE BENCHMARK</div><h2>Does it feel fast?</h2></div><div class="buttons"><button id="export" disabled>Export CSV</button><button id="clear">Clear metrics</button></div></div>
+  <div class="metricgrid"><div><small>LAST RESPONSE</small><strong id="last">—</strong></div><div><small>OPENAI MEDIAN</small><strong id="openaiMedian">—</strong><span id="openaiCount">0 samples</span></div><div><small>ELEVENLABS MEDIAN</small><strong id="elevenMedian">—</strong><span id="elevenCount">0 samples</span></div><div><small>P90 · SELECTED</small><strong id="p90">—</strong></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Provider</th><th>Turn</th><th>Estimated latency</th><th>Model / configuration</th></tr></thead><tbody id="results"><tr><td colspan="4">No measured turns yet. Ask a short question to begin.</td></tr></tbody></table></div>
+  <p class="muted">Latency = estimated end of local audible speech to first detected playback waveform. Browser timing and audio device buffers make this approximate; greetings and overlapping turns are excluded. Sessions are not continuously recorded by this app.</p>
+</section>
+<section class="card"><div class="eyebrow">CONVERSATION</div><h2>Transcript</h2><div id="transcript" class="transcript" aria-live="polite"><p class="muted">Transcript appears here as providers deliver it.</p></div><p class="muted">Only in this tab. Reloading clears transcripts and measurements. Providers may retain audio under your account settings.</p></section>
+<section class="card"><div class="eyebrow">SUGGESTED TEST SCRIPT</div><h2>Stress-test both voices</h2><ol><li>“What's a quick dinner I can make tonight?”</li><li>“Explain why an insurance agent might be interested in an annuity.”</li><li>Interrupt mid-answer: “Wait, say that in one sentence.”</li><li>Pause for a second mid-question, then finish it. Did the AI cut you off?</li><li>Repeat the same short questions five times in each mode; compare median and P90.</li></ol></section>
+<footer>REACHY VOICE LAB · Local prototype · No robot hardware required</footer>
+</main><script type="module" src="/app.js"></script></body></html>
